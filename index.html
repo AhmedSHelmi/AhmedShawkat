@@ -384,13 +384,15 @@
 									<div class="col-md-3 col-sm-6 col-xs-12 text-center">
 										<div class="chart" data-percent="100">
 											<span><strong>Django</strong></span><canvas height="200" width="200"
-												style="height: 160px; width: 160px;"></canvas></div><strong>
+												style="height: 160px; width: 160px;"></canvas>
+										</div><strong>
 										</strong>
 									</div><strong>
 										<div class="col-md-3 col-sm-6 col-xs-12 text-center">
 											<div class="chart" data-percent="100">
 												<span><strong>Aws</strong></span><canvas height="200" width="200"
-													style="height: 160px; width: 160px;"></canvas></div><strong>
+													style="height: 160px; width: 160px;"></canvas>
+											</div><strong>
 											</strong>
 										</div><strong>
 											<div class="col-md-3 col-sm-6 col-xs-12 text-center">
@@ -410,7 +412,8 @@
 														<div class="chart" data-percent="100">
 															<span><strong>Javascript</strong></span><canvas height="200"
 																width="200"
-																style="height: 160px; width: 160px;"></canvas></div>
+																style="height: 160px; width: 160px;"></canvas>
+														</div>
 														<strong>
 														</strong>
 													</div><strong>
@@ -418,7 +421,8 @@
 															<div class="chart" data-percent="100">
 																<span><strong>Java</strong></span><canvas height="200"
 																	width="200"
-																	style="height: 160px; width: 160px;"></canvas></div>
+																	style="height: 160px; width: 160px;"></canvas>
+															</div>
 															<strong>
 															</strong>
 														</div><strong>
@@ -523,6 +527,7 @@
 					<script src="js/jquery.easypiechart.min.js"></script>
 					<!-- Main -->
 					<script>
+
 						const btn = document.getElementById('ask-btn');
 						const modal = document.getElementById('ask-modal');
 						const send = document.getElementById('ask-send');
@@ -536,14 +541,16 @@
 							if (!q) return;
 							out.textContent = 'Thinking...';
 
-							const res = await fetch('/chatgpt/api/ask', {
+							const res = await fetch('/nlweb/api/ask', {
 								method: 'POST',
 								headers: { 'Content-Type': 'application/json' },
 								body: JSON.stringify({ query: q })
 							});
+
 							const data = await res.json();
 							out.textContent = data?.answer ?? JSON.stringify(data, null, 2);
 						};
+
 					</script>
 					<script src="js/main.js"></script>
 
